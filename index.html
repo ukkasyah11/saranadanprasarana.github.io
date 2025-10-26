@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Terpadu Sarana dan Prasarana SDIT Al-Madinah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="icon"><i class="fas fa-school"></i></div>
+            <h1>Sistem Terpadu Sarana dan Prasarana SDIT Al-Madinah</h1>
+            <p>Kelola Sarana dan Prasarana Sekolah dengan Mudah</p>
+        </header>
+
+        <!-- Halaman Login -->
+        <div class="login" id="loginPage">
+            <h2><i class="fas fa-lock"></i> Login</h2>
+            <form onsubmit="return false;">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Masukkan username" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+                <button onclick="login()">Masuk</button>
+            </form>
+            <p id="loginMessage" style="color: red; text-align: center;"></p>
+            <div class="login-info">
+                <small>
+                    <strong>Demo Credentials:</strong><br>
+                    Admin: admin / admin123<br>
+                    Guru: guru / guru123
+                </small>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+            <div class="user-info">
+                <p>Selamat datang, <span id="currentUser"></span>!</p>
+            </div>
+            <div class="summary">
+                <div>
+                    <h3>Total Ruangan</h3>
+                    <p id="totalRuangan">0</p>
+                </div>
+                <div>
+                    <h3>Total Sarana</h3>
+                    <p id="totalSarana">0</p>
+                </div>
+                <div>
+                    <h3>Total Item</h3>
+                    <p id="totalItem">0</p>
+                </div>
+            </div>
+            <div class="menu">
+                <button onclick="showSection('formSection')"><i class="fas fa-plus"></i> Tambah Sarana</button>
+                <button onclick="showSection('viewSection')"><i class="fas fa-list"></i> Lihat Sarana</button>
+                <button onclick="showSection('reportSection')"><i class="fas fa-chart-bar"></i> Laporan</button>
+                <button class="logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Form Tambah Sarana -->
+        <div class="form-section" id="formSection">
+            <h2><i class="fas fa-edit"></i> Tambah Sarana</h2>
+            <form onsubmit="return false;">
+                <label for="ruangan">Ruangan:</label>
+                <select id="ruangan" onchange="toggleManualRuangan()" required>
+                    <option value="">-- Pilih Ruangan --</option>
+                    <option value="Ruang Kelas 1A">Ruang Kelas 1A</option>
+                    <option value="Ruang Kelas 1B">Ruang Kelas 1B</option>
+                    <option value="Ruang Kelas 2A">Ruang Kelas 2A</option>
+                    <option value="Ruang Kelas 2B">Ruang Kelas 2B</option>
+                    <option value="Ruang Kelas 3A">Ruang Kelas 3A</option>
+                    <option value="Ruang Kelas 3B">Ruang Kelas 3B</option>
+                    <option value="Kantor Guru">Kantor Guru</option>
+                    <option value="Kantor Kepala Sekolah">Kantor Kepala Sekolah</option>
+                    <option value="TU (Tata Usaha)">TU (Tata Usaha)</option>
+                    <option value="Perpustakaan">Perpustakaan</option>
+                    <option value="Lab Komputer">Lab Komputer</option>
+                    <option value="Aula">Aula</option>
+                    <option value="Kamar Mandi Siswa">Kamar Mandi Siswa</option>
+                    <option value="Kamar Mandi Guru">Kamar Mandi Guru</option>
+                    <option value="Musholla">Musholla</option>
+                    <option value="Kantin">Kantin</option>
+                    <option value="Manual">Manual (Ketik Sendiri)</option>
+                </select>
+                <label for="manualRuangan" id="labelManualRuangan">Nama Ruangan Manual:</label>
+                <input type="text" id="manualRuangan" placeholder="Ketik nama ruangan">
+                
+                <label for="sarana">Jenis Sarana:</label>
+                <select id="sarana" onchange="toggleManualSarana()" required>
+                    <option value="">-- Pilih Sarana --</option>
+                    <option value="Meja Siswa">Meja Siswa</option>
+                    <option value="Meja Guru">Meja Guru</option>
+                    <option value="Kursi Siswa">Kursi Siswa</option>
+                    <option value="Kursi Guru">Kursi Guru</option>
+                    <option value="Proyektor">Proyektor</option>
+                    <option value="Komputer">Komputer</option>
+                    <option value="Laptop">Laptop</option>
+                    <option value="Buku Pelajaran">Buku Pelajaran</option>
+                    <option value="Al-Quran">Al-Quran</option>
+                    <option value="Papan Tulis Putih">Papan Tulis Putih</option>
+                    <option value="Papan Tulis Hitam">Papan Tulis Hitam</option>
+                    <option value="AC">AC</option>
+                    <option value="Kipas Angin">Kipas Angin</option>
+                    <option value="Lampu">Lampu</option>
+                    <option value="Speaker">Speaker</option>
+                    <option value="Lemari">Lemari</option>
+                    <option value="Rak Buku">Rak Buku</option>
+                    <option value="Manual">Manual (Ketik Sendiri)</option>
+                </select>
+                <label for="manualSarana" id="labelManualSarana">Nama Sarana Manual:</label>
+                <input type="text" id="manualSarana" placeholder="Ketik nama sarana">
+
+                <label for="kondisi">Kondisi:</label>
+                <select id="kondisi" required>
+                    <option value="">-- Pilih Kondisi --</option>
+                    <option value="Baik">Baik</option>
+                    <option value="Rusak Ringan">Rusak Ringan</option>
+                    <option value="Rusak Berat">Rusak Berat</option>
+                </select>
+
+                <label for="jumlah">Jumlah:</label>
+                <input type="number" id="jumlah" min="1" placeholder="Masukkan jumlah" required>
+                
+                <label for="keterangan">Keterangan (Opsional):</label>
+                <textarea id="keterangan" placeholder="Keterangan tambahan" rows="3"></textarea>
+                
+                <div class="button-group">
+                    <button onclick="tambahSarana()" class="btn-primary">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    <button onclick="resetForm()" class="btn-secondary">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                    <button onclick="showSection('dashboard')" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabel Lihat Sarana -->
+        <div class="form-section" id="viewSection">
+            <h2><i class="fas fa-eye"></i> Daftar Sarana</h2>
+            <div class="filter-section">
+                <label for="filterRuangan">Filter Ruangan:</label>
+                <select id="filterRuangan" onchange="tampilkanSarana()">
+                    <option value="">Semua Ruangan</option>
+                </select>
+                <label for="filterKondisi">Filter Kondisi:</label>
+                <select id="filterKondisi" onchange="tampilkanSarana()">
+                    <option value="">Semua Kondisi</option>
+                    <option value="Baik">Baik</option>
+                    <option value="Rusak Ringan">Rusak Ringan</option>
+                    <option value="Rusak Berat">Rusak Berat</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Ruangan</th>
+                            <th>Sarana</th>
+                            <th>Kondisi</th>
+                            <th>Jumlah</th>
+                            <th>Keterangan</th>
+                            <th>Tanggal Input</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saranaTable"></tbody>
+                </table>
+            </div>
+            <div class="button-group">
+                <button onclick="exportData()" class="btn-secondary">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+                <button onclick="showSection('dashboard')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- Laporan -->
+        <div class="form-section" id="reportSection">
+            <h2><i class="fas fa-chart-bar"></i> Laporan Sarana</h2>
+            <div class="report-summary">
+                <div class="report-card">
+                    <h3>Kondisi Baik</h3>
+                    <p id="kondisiBaik">0</p>
+                </div>
+                <div class="report-card">
+                    <h3>Rusak Ringan</h3>
+                    <p id="rusakRingan">0</p>
+                </div>
+                <div class="report-card">
+                    <h3>Rusak Berat</h3>
+                    <p id="rusakBerat">0</p>
+                </div>
+            </div>
+            <div class="report-detail" id="reportDetail"></div>
+            <div class="button-group">
+                <button onclick="showSection('dashboard')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
